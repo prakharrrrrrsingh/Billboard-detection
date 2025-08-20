@@ -1,0 +1,83 @@
+export const theme = {
+  colors: {
+    background: '#F8FAFC',
+    surface: '#FFFFFF',
+    surfaceAlt: '#F1F5F9',
+    surfaceCard: '#FFFFFF',
+    primary: '#3B82F6',
+    primaryAlt: '#60A5FA',
+    accent: '#06B6D4',
+    textPrimary: '#0F172A',
+    textSecondary: '#475569',
+    textMuted: '#64748B',
+    textInverse: '#FFFFFF',
+    border: '#E2E8F0',
+    borderStrong: '#CBD5E1',
+    shadow: 'rgba(0, 0, 0, 0.1)',
+    success: '#10B981',
+    warning: '#F59E0B',
+    error: '#EF4444',
+    overlay: 'rgba(0, 0, 0, 0.5)',
+    // Additional bright colors for the admin dashboard
+    blue: {
+      50: '#EFF6FF',
+      100: '#DBEAFE',
+      500: '#3B82F6',
+      600: '#2563EB',
+      700: '#1D4ED8',
+    },
+    green: {
+      50: '#F0FDF4',
+      100: '#DCFCE7',
+      500: '#22C55E',
+      600: '#16A34A',
+    },
+    orange: {
+      50: '#FFF7ED',
+      100: '#FFEDD5',
+      500: '#F97316',
+      600: '#EA580C',
+    },
+    purple: {
+      50: '#FAF5FF',
+      100: '#F3E8FF',
+      500: '#A855F7',
+      600: '#9333EA',
+    },
+    gray: {
+      50: '#F8FAFC',
+      100: '#F1F5F9',
+      200: '#E2E8F0',
+      300: '#CBD5E1',
+      400: '#94A3B8',
+      500: '#64748B',
+      600: '#475569',
+      700: '#334155',
+      800: '#1E293B',
+      900: '#0F172A',
+    }
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    xxl: 24,
+    xxxl: 32,
+  },
+  radius: {
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    pill: 999,
+  },
+  fonts: {
+    regular: 'Inter-Regular',
+    semiBold: 'Inter-SemiBold',
+    bold: 'Inter-Bold',
+  },
+};
+
+
