@@ -2,6 +2,32 @@
 
 A comprehensive mobile application and admin dashboard for detecting and reporting unauthorized billboards using AI-powered computer vision analysis.
 
+## 📚 Documentation
+
+**📖 [View Full Documentation](./docs/)**
+
+The project includes comprehensive documentation built with Mintify:
+
+- **Getting Started**: Quick setup and installation guide
+- **Mobile App**: Complete setup and AI analysis guide
+- **Admin Dashboard**: Management interface overview
+- **API Reference**: Backend integration details
+
+### Running Documentation Locally
+
+```bash
+# Install Mintify
+npm install -g mintlify
+
+# Start documentation server
+mintlify dev
+
+# Or use npm script
+npm run docs:dev
+```
+
+The documentation will be available at `http://localhost:3000`
+
 ## 🚀 Features
 
 ### Mobile App (React Native/Expo)

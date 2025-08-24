@@ -1,0 +1,170 @@
+---
+title: Quick Start Guide
+description: Get up and running with the Billboard Detection project in minutes
+---
+
+# Quick Start Guide
+
+Get the Billboard Detection project running on your local machine in just a few minutes. This guide will walk you through the setup process for both the mobile app and admin dashboard.
+
+## 🚀 Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** 18+ and npm
+- **Expo CLI** (`npm install -g @expo/cli`)
+- **Git** for version control
+- **iOS Simulator** (Mac) or **Android Emulator** (Windows/Linux)
+
+## 📱 Mobile App Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+cd billboard-detection
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Environment Configuration
+
+Create a `.env` file in the root directory:
+
+```bash
+# Supabase Configuration
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# Optional: Google Maps API Key
+EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_key
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+### 5. Run on Device/Simulator
+
+- **iOS**: Press `i` in the terminal or scan the QR code with your iPhone
+- **Android**: Press `a` in the terminal or scan the QR code with the Expo Go app
+- **Web**: Press `w` to open in your browser
+
+## 🖥️ Admin Dashboard Setup
+
+The admin dashboard is a static HTML application that can be accessed directly:
+
+### 1. Open Admin Dashboard
+
+Navigate to `admin/index.html` in your browser, or start the development server and visit:
+
+```
+http://localhost:8081/admin/
+```
+
+### 2. Features Available
+
+- **Real-time Statistics**: View violation reports and user engagement
+- **Interactive Charts**: Analyze trends and patterns
+- **Report Management**: Review and verify submitted reports
+- **Export Functionality**: Generate compliance reports
+
+## 🗄️ Database Setup (Optional)
+
+For full functionality, you'll need a Supabase project:
+
+### 1. Create Supabase Project
+
+1. Visit [supabase.com](https://supabase.com)
+2. Create a new project
+3. Note your project URL and anon key
+
+### 2. Run Database Migrations
+
+The project includes TypeScript types for the database schema. You can create the tables manually or use Supabase's table editor.
+
+### 3. Configure Row Level Security
+
+Enable RLS on all tables and configure appropriate policies for your use case.
+
+## 🔧 Development Commands
+
+```bash
+# Start development server
+npm run dev
+
+# Build for production (web)
+npm run build:web
+
+# Run on specific platform
+npm run ios
+npm run android
+npm run web
+
+# Lint code
+npm run lint
+
+# Preview with tunnel
+npm run preview
+```
+
+## 📱 Testing the App
+
+### Camera Permissions
+
+The app requires camera and location permissions:
+
+- **Camera**: For capturing billboard images
+- **Location**: For GPS tagging and proximity verification
+
+### Sample Workflow
+
+1. **Open the app** and navigate to the Report tab
+2. **Grant permissions** when prompted
+3. **Capture an image** of a billboard (or use a sample image)
+4. **Review AI analysis** results
+5. **Submit the report** and earn points
+
+## 🚨 Troubleshooting
+
+### Common Issues
+
+**Camera not working:**
+- Ensure camera permissions are granted
+- Check if another app is using the camera
+- Restart the development server
+
+**Location errors:**
+- Verify location permissions
+- Check if location services are enabled
+- Test with a physical device for better accuracy
+
+**Build errors:**
+- Clear npm cache: `npm cache clean --force`
+- Delete node_modules and reinstall: `rm -rf node_modules && npm install`
+- Check Node.js version compatibility
+
+### Getting Help
+
+- Check the [GitHub Issues](../../issues) page
+- Review the [Mobile App Setup](./mobile/setup) guide
+- Consult the [AI Analysis](./mobile/ai-analysis) documentation
+
+## 🎯 Next Steps
+
+Now that you have the project running:
+
+1. **Explore the Mobile App**: Test the camera interface and AI analysis
+2. **Review the Admin Dashboard**: Familiarize yourself with the management tools
+3. **Customize the Configuration**: Adjust settings for your specific use case
+4. **Deploy to Production**: Follow the deployment guide when ready
+
+---
+
+**Need help?** Check out the detailed guides in the navigation menu or refer to the project's README file.

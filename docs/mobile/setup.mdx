@@ -1,0 +1,382 @@
+---
+title: Mobile App Setup
+description: Complete setup guide for the Billboard Detection mobile application
+---
+
+# Mobile App Setup
+
+This guide provides detailed instructions for setting up and configuring the Billboard Detection mobile application. The app is built with React Native and Expo, providing cross-platform compatibility for iOS and Android.
+
+## 🏗️ Architecture Overview
+
+The mobile app follows a modular architecture with the following key components:
+
+```
+app/
+├── (tabs)/           # Tab-based navigation
+│   ├── index.tsx     # Main report screen
+│   ├── map.tsx       # Violation map view
+│   ├── leaderboard.tsx # User rankings
+│   └── profile.tsx   # User settings
+├── _layout.tsx       # Root layout configuration
+└── +not-found.tsx   # 404 error handling
+
+components/            # Reusable UI components
+├── CameraInterface.tsx    # Camera capture interface
+├── ViolationAnalysis.tsx # AI analysis results
+├── ReportSuccess.tsx     # Success confirmation
+└── AppHeader.tsx         # Navigation header
+
+hooks/                 # Custom React hooks
+├── useReports.ts     # Report management
+├── useUser.ts        # User data handling
+└── useFrameworkReady.ts # Framework initialization
+```
+
+## 📱 Platform Support
+
+### Supported Platforms
+- **iOS**: 13.0+ (iPhone and iPad)
+- **Android**: 6.0+ (API level 23+)
+- **Web**: Modern browsers (Chrome, Firefox, Safari, Edge)
+
+### Device Requirements
+- **Camera**: Required for billboard image capture
+- **GPS**: Required for location tagging
+- **Storage**: Minimum 100MB free space
+- **RAM**: 2GB+ recommended
+
+## 🚀 Installation & Setup
+
+### 1. Environment Setup
+
+Ensure you have the following tools installed:
+
+```bash
+# Check Node.js version (18+ required)
+node --version
+
+# Install Expo CLI globally
+npm install -g @expo/cli
+
+# Install React Native CLI (optional)
+npm install -g @react-native-community/cli
+```
+
+### 2. Project Dependencies
+
+The project uses the following key dependencies:
+
+```json
+{
+  "dependencies": {
+    "expo": "~53.0.20",
+    "expo-camera": "~16.1.11",
+    "expo-location": "~18.1.6",
+    "expo-router": "~5.1.4",
+    "react-native": "0.79.5",
+    "@supabase/supabase-js": "^2.55.0"
+  }
+}
+```
+
+### 3. Environment Configuration
+
+Create a `.env` file in the root directory:
+
+```bash
+# Supabase Configuration
+EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+
+# Optional: Google Maps API
+EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your-google-maps-key
+
+# Optional: Sentry for error tracking
+EXPO_PUBLIC_SENTRY_DSN=your-sentry-dsn
+```
+
+### 4. Install Dependencies
+
+```bash
+# Install all dependencies
+npm install
+
+# For iOS (Mac only)
+cd ios && pod install && cd ..
+```
+
+## 🔧 Configuration Files
+
+### App Configuration (`app.config.js`)
+
+The main configuration file controls app behavior across platforms:
+
+```javascript
+module.exports = {
+  expo: {
+    name: 'Billboard Detection',
+    slug: 'billboard-detection',
+    version: '1.0.0',
+    orientation: 'portrait',
+    platforms: ['ios', 'android', 'web'],
+    
+    ios: {
+      supportsTablet: true,
+      infoPlist: {
+        NSCameraUsageDescription: 'Camera access for billboard capture',
+        NSLocationWhenInUseUsageDescription: 'Location for violation reporting'
+      }
+    },
+    
+    android: {
+      package: 'com.billboarddetection.app',
+      permissions: [
+        'android.permission.CAMERA',
+        'android.permission.ACCESS_FINE_LOCATION'
+      ]
+    }
+  }
+};
+```
+
+### Metro Configuration (`metro.config.js`)
+
+Metro bundler configuration for optimal performance:
+
+```javascript
+const { getDefaultConfig } = require('expo/metro-config');
+
+const config = getDefaultConfig(__dirname);
+
+// Add support for additional file types
+config.resolver.assetExts.push('db', 'mp3', 'ttf');
+
+// Improve Android compatibility
+config.resolver.platforms = ['ios', 'android', 'native', 'web'];
+
+module.exports = config;
+```
+
+## 📱 Platform-Specific Setup
+
+### iOS Setup
+
+#### Prerequisites
+- **Xcode** 14.0+ (Mac only)
+- **iOS Simulator** or physical iOS device
+- **Apple Developer Account** (for App Store deployment)
+
+#### Configuration
+```bash
+# Install iOS dependencies
+npx pod-install
+
+# Run on iOS simulator
+npm run ios
+
+# Build for production
+expo build:ios
+```
+
+#### Permissions
+The app requires these iOS permissions:
+
+- **Camera** (`NSCameraUsageDescription`): For billboard image capture
+- **Location** (`NSLocationWhenInUseUsageDescription`): For GPS tagging
+- **Photo Library** (`NSPhotoLibraryUsageDescription`): For image selection
+
+### Android Setup
+
+#### Prerequisites
+- **Android Studio** with SDK 33+
+- **Android Emulator** or physical Android device
+- **Java Development Kit** (JDK) 11+
+
+#### Configuration
+```bash
+# Run on Android emulator
+npm run android
+
+# Build APK
+expo build:android
+
+# Build AAB (Google Play Store)
+expo build:android --build-type app-bundle
+```
+
+#### Permissions
+Required Android permissions:
+
+```xml
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+```
+
+### Web Setup
+
+#### Prerequisites
+- **Modern web browser** (Chrome, Firefox, Safari, Edge)
+- **WebGL support** for camera functionality
+
+#### Configuration
+```bash
+# Start web development server
+npm run web
+
+# Build for production
+npm run build:web
+```
+
+## 🔐 Authentication Setup
+
+### Supabase Configuration
+
+1. **Create Supabase Project**:
+   - Visit [supabase.com](https://supabase.com)
+   - Create new project
+   - Note project URL and anon key
+
+2. **Configure Authentication**:
+   - Enable email/password authentication
+   - Set up Row Level Security (RLS)
+   - Configure user roles and permissions
+
+3. **Database Schema**:
+   - Create tables as defined in `types/database.ts`
+   - Enable RLS on all tables
+   - Set up appropriate policies
+
+### Environment Variables
+
+```bash
+# .env file
+EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+## 📱 Testing & Debugging
+
+### Development Testing
+
+```bash
+# Start development server
+npm run dev
+
+# Run on specific platform
+npm run ios
+npm run android
+npm run web
+
+# Enable tunnel for external access
+npm run preview
+```
+
+### Debugging Tools
+
+- **Expo DevTools**: Built-in debugging interface
+- **React Native Debugger**: Advanced debugging capabilities
+- **Flipper**: Facebook's debugging platform
+- **Chrome DevTools**: Web debugging (web platform)
+
+### Common Testing Scenarios
+
+1. **Camera Functionality**:
+   - Test image capture
+   - Verify permission handling
+   - Check image quality and format
+
+2. **Location Services**:
+   - Test GPS accuracy
+   - Verify permission handling
+   - Check offline behavior
+
+3. **AI Analysis**:
+   - Test with sample images
+   - Verify violation detection
+   - Check confidence scoring
+
+## 🚀 Deployment
+
+### Development Build
+
+```bash
+# Create development build
+expo build:development
+
+# Install on device
+expo install:android
+expo install:ios
+```
+
+### Production Build
+
+```bash
+# Build for production
+expo build:android --release-channel production
+expo build:ios --release-channel production
+
+# Submit to stores
+expo submit:android
+expo submit:ios
+```
+
+### Web Deployment
+
+```bash
+# Build for web
+npm run build:web
+
+# Deploy to hosting service
+# (Netlify, Vercel, AWS S3, etc.)
+```
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+**Camera not working:**
+```bash
+# Check permissions
+expo install expo-camera
+
+# Verify device compatibility
+expo doctor
+```
+
+**Location errors:**
+```bash
+# Check location permissions
+expo install expo-location
+
+# Test on physical device
+```
+
+**Build failures:**
+```bash
+# Clear cache
+expo r -c
+
+# Reset Metro bundler
+npx expo start --clear
+```
+
+### Performance Optimization
+
+- **Image compression**: Optimize captured images
+- **Lazy loading**: Implement component lazy loading
+- **Memory management**: Monitor memory usage
+- **Bundle optimization**: Reduce bundle size
+
+## 📚 Next Steps
+
+Now that you have the mobile app set up:
+
+1. **Test the Camera Interface**: Verify image capture functionality
+2. **Configure AI Analysis**: Set up violation detection
+3. **Test Location Services**: Verify GPS integration
+4. **Review the Admin Dashboard**: Set up the management interface
+
+For detailed information about the AI analysis system, see the [AI Analysis Guide](./ai-analysis).

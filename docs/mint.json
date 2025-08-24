@@ -1,0 +1,32 @@
+{
+  "name": "Billboard Detection",
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "introduction",
+        "quickstart"
+      ]
+    },
+    {
+      "group": "Mobile App",
+      "pages": [
+        "mobile/setup",
+        "mobile/ai-analysis"
+      ]
+    },
+    {
+      "group": "Admin Dashboard",
+      "pages": [
+        "admin/overview"
+      ]
+    }
+  ],
+  "theme": "venus",
+  "colors": {
+    "primary": "#3B82F6"
+  },
+  "title": "Billboard Detection Documentation",
+  "description": "Complete guide for the Billboard Violation Detection mobile app and admin dashboard",
+  "favicon": "/favicon.png"
+}

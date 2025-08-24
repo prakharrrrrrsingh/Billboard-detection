@@ -12,7 +12,10 @@
     "build:web": "expo export --platform web",
     "lint": "expo lint",
     "preview": "expo start --tunnel",
-    "qr": "expo start --tunnel --qr"
+    "qr": "expo start --tunnel --qr",
+    "docs:dev": "mintlify dev",
+    "docs:build": "mintlify build",
+    "docs:deploy": "mintlify deploy"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.1",
